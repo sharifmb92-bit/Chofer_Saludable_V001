@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chófer Saludable PRO</title>
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/2854/2854923.png">
+    
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --accent: #27ae60;
+            --bg: #f8f9fa;
+            --card-bg: #ffffff;
+        }
+        body { font-family: 'Segoe UI', Roboto, sans-serif; background: var(--bg); margin: 0; color: #333; }
+        
+        /* Cabecera */
+        header { background: linear-gradient(135deg, var(--primary), #4ca1af); color: white; padding: 25px 20px; border-radius: 0 0 25px 25px; text-align: center; }
+        
+        /* Pestañas */
+        .tabs { display: flex; justify-content: space-around; background: white; sticky: top; padding: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .tab-btn { border: none; background: none; font-weight: bold; color: #7f8c8d; padding: 10px; cursor: pointer; }
+        .tab-btn.active { color: var(--accent); border-bottom: 3px solid var(--accent); }
+
+        .container { padding: 20px; display: none; }
+        .container.active { display: block; }
+
+        /* Tarjetas */
+        .card { background: var(--card-bg); border-radius: 20px; padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+        h2 { font-size: 1.2rem; color: var(--primary); margin-top: 0; }
+        
+        /* Botones Acción */
+        .btn { width: 100%; border: none; padding: 15px; border-radius: 15px; color: white; font-weight: bold; font-size: 1rem; margin-top: 10px; }
+        .btn-water { background: #3498db; }
+        .btn-snack { background: var(--accent); }
+        .btn-danger { background: #e74c3c; }
+
+        /* Lista de Dieta/Ejercicios */
+        .item { padding: 10px 0; border-bottom: 1px solid #eee; display: flex; align-items: center; }
+        .item:last-child { border-bottom: none; }
+        .icon { margin-right: 15px; font-size: 1.2rem; }
+
+        /* Barra de progreso */
+        .progress-container { background: #ecf0f1; border-radius: 10px; height: 10px; margin: 10px 0; }
+        .progress-bar { background: var(--accent); height: 100%; border-radius: 10px; width: 0%; transition: 0.5s; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1 style="margin:0">Chófer Pro 🚌</h1>
+    <p style="opacity: 0.9">Control de Salud y Lumbalgia</p>
+</header>
+
+<div class="tabs">
+    <button class="tab-btn active" onclick="openTab('hoy')">HOY</button>
+    <button class="tab-btn" onclick="openTab('dieta')">DIETA</button>
+    <button class="tab-btn" onclick="openTab('entreno')">ENTRENO</button>
+</div>
+
+<div id="hoy" class="container active">
+    <div class="card">
+        <h2>💧 Hidratación</h2>
+        <div class="progress-container"><div id="wBar" class="progress-bar"></div></div>
+        <p>Vasos: <span id="wCount">0</span> / 8</p>
+        <button class="btn btn-water" onclick="addW()">+ Registrar Vaso de Agua</button>
+    </div>
+
+    <div class="card">
+        <h2>🍏 Snack & Hambre</h2>
+        <p id="snackTime">Último snack: Ninguno</p>
+        <button class="btn btn-snack" onclick="logS()">Registrar Snack Saludable</button>
+    </div>
+
+    <div class="card" style="background: #fff3cd; border-left: 5px solid #f1c40f;">
+        <h2 style="color: #856404;">⚠️ SOS Espalda</h2>
+        <p>¿Mucho tiempo sentado? Estira ya.</p>
+        <button class="btn btn-danger" onclick="alert('EJERCICIO: Manos en lumbares, arquea suavemente hacia atrás 10 veces. ¡Respira!')">VER ALIVIO RÁPIDO</button>
+    </div>
+</div>
+
+<div id="dieta" class="container">
+    <div class="card">
+        <h2>🍴 Menú de la Semana</h2>
+        <div class="item"><span class="icon">🍳</span> <b>Desayuno:</b> Huevos + Pan Integral</div>
+        <div class="item"><span class="icon">🍎</span> <b>Snack:</b> Fruta o Frutos Secos</div>
+        <div class="item"><span class="icon">🍗</span> <b>Almuerzo:</b> Pollo/Pescado + Verdura</div>
+        <div class="item"><span class="icon">🐟</span> <b>Cena:</b> Pescado o Pavo + Ensalada</div>
+        <p style="color:red; font-size: 0.8rem; margin-top:10px;">🚫 PROHIBIDO: Carne de cerdo y harinas refinadas.</p>
+    </div>
+</div>
+
+<div id="entreno" class="container">
+    <div class="card">
+        <h2>💪 Rutina Lumbar y Fuerza</h2>
+        <div class="item"><span class="icon">🐱</span> 1. Gato-Camello (10 rep)</div>
+        <div class="item"><span class="icon">🌉</span> 2. Puente de Glúteo (12 rep)</div>
+        <div class="item"><span class="icon">🪑</span> 3. Sentadillas a la Silla (12 rep)</div>
+        <div class="item"><span class="icon">🧱</span> 4. Flexiones en Pared (12 rep)</div>
+        <div class="item"><span class="icon">⏱️</span> 5. Plancha Core (30 seg)</div>
+    </div>
+</div>
+
+<script>
+    // Memoria de la aplicación
+    let data = JSON.parse(localStorage.getItem('userHealth')) || { water: 0, lastSnack: 'Ninguno' };
+
+    function updateUI() {
+        document.getElementById('wCount').innerText = data.water;
+        document.getElementById('wBar').style.width = (data.water / 8 * 100) + '%';
+        document.getElementById('snackTime').innerText = "Último snack: " + data.lastSnack;
+        localStorage.setItem('userHealth', JSON.stringify(data));
+    }
+
+    function addW() {
+        if(data.water < 8) data.water++;
+        updateUI();
+    }
+
+    function logS() {
+        const time = new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+        data.lastSnack = time;
+        updateUI();
+        alert('Snack registrado. ¡Sigue así, conductor!');
+    }
+
+    function openTab(tabName) {
+        let containers = document.getElementsByClassName('container');
+        for (let c of containers) c.classList.remove('active');
+        
+        let tabs = document.getElementsByClassName('tab-btn');
+        for (let t of tabs) t.classList.remove('active');
+
+        document.getElementById(tabName).classList.add('active');
+        event.currentTarget.classList.add('active');
+    }
+
+    // Inicializar al cargar
+    updateUI();
+</script>
+
+</body>
+</html>
